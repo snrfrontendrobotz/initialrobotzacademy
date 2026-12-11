@@ -1,0 +1,29 @@
+{
+  "name": "@robotz/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles/tokens.css": "./src/styles/tokens.css",
+    "./styles/themes/marketing.css": "./src/styles/themes/marketing.css",
+    "./styles/themes/academy.css": "./src/styles/themes/academy.css",
+    "./styles/themes/builder.css": "./src/styles/themes/builder.css",
+    "./styles/themes/investor.css": "./src/styles/themes/investor.css",
+    "./styles/themes/admin.css": "./src/styles/themes/admin.css"
+  },
+  "dependencies": {
+    "@robotz/types": "workspace:*"
+  },
+  "peerDependencies": {
+    "next": "^14.2.33",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "next": "^14.2.33",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.6.3"
+  }
+}

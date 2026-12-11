@@ -1,0 +1,12 @@
+{
+  "name": "@robotz/config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tailwind-preset": "./tailwind-preset.js",
+    "./eslint": "./eslint/index.js",
+    "./tsconfig/base": "./tsconfig/base.json",
+    "./prettier": "./prettier/.prettierrc"
+  }
+}

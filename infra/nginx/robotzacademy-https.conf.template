@@ -1,0 +1,100 @@
+# Robotz Academy host-based local routing (HTTPS)
+# Port: 8450
+#
+# Replace <ABSOLUTE_PATH_PLACEHOLDER> with your repo absolute path.
+# Replace certificate paths with mkcert-generated certs.
+
+server {
+  listen 8450 ssl;
+  server_name robotzacademy.test;
+
+  ssl_certificate     /path/to/robotzacademy.test+X.pem;
+  ssl_certificate_key /path/to/robotzacademy.test+X-key.pem;
+
+  add_header X-Content-Type-Options nosniff;
+  add_header X-Frame-Options SAMEORIGIN;
+  add_header Referrer-Policy strict-origin-when-cross-origin;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-marketing/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
+
+server {
+  listen 8450 ssl;
+  server_name academy.robotzacademy.test;
+
+  ssl_certificate     /path/to/robotzacademy.test+X.pem;
+  ssl_certificate_key /path/to/robotzacademy.test+X-key.pem;
+
+  add_header X-Content-Type-Options nosniff;
+  add_header X-Frame-Options SAMEORIGIN;
+  add_header Referrer-Policy strict-origin-when-cross-origin;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-academy/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
+
+server {
+  listen 8450 ssl;
+  server_name builder.robotzacademy.test;
+
+  ssl_certificate     /path/to/robotzacademy.test+X.pem;
+  ssl_certificate_key /path/to/robotzacademy.test+X-key.pem;
+
+  add_header X-Content-Type-Options nosniff;
+  add_header X-Frame-Options SAMEORIGIN;
+  add_header Referrer-Policy strict-origin-when-cross-origin;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-builder/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
+
+server {
+  listen 8450 ssl;
+  server_name investor.robotzacademy.test;
+
+  ssl_certificate     /path/to/robotzacademy.test+X.pem;
+  ssl_certificate_key /path/to/robotzacademy.test+X-key.pem;
+
+  add_header X-Content-Type-Options nosniff;
+  add_header X-Frame-Options SAMEORIGIN;
+  add_header Referrer-Policy strict-origin-when-cross-origin;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-investor/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
+
+server {
+  listen 8450 ssl;
+  server_name admin.robotzacademy.test;
+
+  ssl_certificate     /path/to/robotzacademy.test+X.pem;
+  ssl_certificate_key /path/to/robotzacademy.test+X-key.pem;
+
+  add_header X-Content-Type-Options nosniff;
+  add_header X-Frame-Options SAMEORIGIN;
+  add_header Referrer-Policy strict-origin-when-cross-origin;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-admin/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}

@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Robotz Platform Monorepo
 
-## Getting Started
+Production-grade frontend monorepo + Rust backend foundation for RobotzAcademy.
 
-First, run the development server:
+## Workspace Layout
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `apps/web-marketing`: marketing site
+- `apps/web-academy`: academy product app
+- `apps/web-builder`: builder app shell
+- `apps/web-investor`: investor app shell
+- `apps/web-admin`: admin app shell
+- `packages/ui`: shared UI, semantic theme provider, app shell, token styles
+- `packages/config`: shared Tailwind/TS/ESLint/Prettier config
+- `packages/types`: shared cross-app types
+- `packages/sdk`: shared SDK placeholder
+- `services/api-gateway`: Rust (Axum) API gateway + SQLx migrations
+- `infra/nginx`: Nginx host-routing templates (HTTP/HTTPS)
+- `docs/local-dev`: local env and Nginx/API setup docs
+- `docs/architecture`: architecture docs
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Frontend Theming and Tokens
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All shared components use semantic Tailwind classes only:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `bg-background`, `text-foreground`
+- `bg-card`, `text-card-foreground`
+- `bg-primary`, `text-primary-foreground`
+- `border-border`, `ring-ring`
 
-## Learn More
+Token files:
 
-To learn more about Next.js, take a look at the following resources:
+- `packages/ui/src/styles/tokens.css`
+- `packages/ui/src/styles/themes/marketing.css`
+- `packages/ui/src/styles/themes/academy.css`
+- `packages/ui/src/styles/themes/builder.css`
+- `packages/ui/src/styles/themes/investor.css`
+- `packages/ui/src/styles/themes/admin.css`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy values from `.env.example`.
 
-## Deploy on Vercel
+Frontend URL vars:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `NEXT_PUBLIC_MARKETING_URL`
+- `NEXT_PUBLIC_ACADEMY_URL`
+- `NEXT_PUBLIC_BUILDER_URL`
+- `NEXT_PUBLIC_INVESTOR_URL`
+- `NEXT_PUBLIC_ADMIN_URL`
+- `NEXT_PUBLIC_API_BASE_URL`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Backend core vars:
+
+- `DATABASE_URL`
+- `JWT_SECRET`
+- `ADMIN_API_TOKEN`
+- `CORS_ALLOWLIST`
+- `API_HOST` / `API_PORT` (defaults `0.0.0.0:9100`)
+- `PUBLIC_BASE_URL` (public API URL)
+
+## Commands
+
+Frontend:
+
+- `pnpm install`
+- `pnpm lint`
+- `pnpm build`
+- `pnpm build:static`
+- `pnpm preview:static`
+
+Backend:
+
+- `pnpm dev:api` (helper script)
+- `cd services/api-gateway && cargo run`
+- `cd services/api-gateway && sqlx migrate run --source migrations --database-url "$DATABASE_URL"`
+
+## Static + Nginx
+
+Use templates:
+
+- `infra/nginx/robotzacademy.conf.template`
+- `infra/nginx/robotzacademy-https.conf.template`
+
+Static frontend output folders:
+
+- `apps/web-marketing/dist`
+- `apps/web-academy/dist`
+- `apps/web-builder/dist`
+- `apps/web-investor/dist`
+- `apps/web-admin/dist`
+
+API expected public URL:
+
+- `https://api.robotzacademy.test:8450`
+
+## Docs
+
+- Frontend/Nginx env setup: `docs/local-dev/env.md`, `docs/local-dev/nginx.md`
+- Local API setup: `docs/local-dev/api.md`
+- Backend architecture and migration ownership: `docs/architecture/backend.md`
+- API service guide: `services/api-gateway/README.md`

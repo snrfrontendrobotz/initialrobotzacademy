@@ -1,0 +1,65 @@
+# Robotz Academy host-based local routing (HTTP)
+# Port: 8087
+#
+# Replace <ABSOLUTE_PATH_PLACEHOLDER> with your repo absolute path, e.g.
+# /Users/you/Sites/robotzacademy
+
+server {
+  listen 8087;
+  server_name robotzacademy.test;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-marketing/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
+
+server {
+  listen 8087;
+  server_name academy.robotzacademy.test;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-academy/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
+
+server {
+  listen 8087;
+  server_name builder.robotzacademy.test;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-builder/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
+
+server {
+  listen 8087;
+  server_name investor.robotzacademy.test;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-investor/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
+
+server {
+  listen 8087;
+  server_name admin.robotzacademy.test;
+
+  root <ABSOLUTE_PATH_PLACEHOLDER>/apps/web-admin/dist;
+  index index.html;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}

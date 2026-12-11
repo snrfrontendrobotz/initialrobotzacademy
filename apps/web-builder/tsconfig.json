@@ -1,0 +1,34 @@
+{
+  "extends": "../../packages/config/tsconfig/base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@robotz/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@robotz/ui/*": [
+        "../../packages/ui/src/*"
+      ],
+      "@robotz/types": [
+        "../../packages/types/src/index.ts"
+      ],
+      "@robotz/sdk": [
+        "../../packages/sdk/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

@@ -1,0 +1,59 @@
+[data-app="admin"][data-theme="dark"] {
+  --background: 12 13 18;
+  --foreground: 245 246 250;
+  --card: 21 24 32;
+  --card-foreground: 245 246 250;
+  --popover: 21 24 32;
+  --popover-foreground: 245 246 250;
+  --muted: 38 42 54;
+  --muted-foreground: 165 171 188;
+  --border: 78 86 106;
+  --input: 56 61 77;
+  --ring: 239 68 68;
+  --primary: 239 68 68;
+  --primary-foreground: 255 255 255;
+  --secondary: 100 116 139;
+  --secondary-foreground: 255 255 255;
+  --accent: 148 163 184;
+  --accent-foreground: 15 23 42;
+  --destructive: 220 38 38;
+  --destructive-foreground: 255 255 255;
+  --success: 34 197 94;
+  --warning: 245 158 11;
+  --info: 59 130 246;
+  --brand-1: 239 68 68;
+  --brand-2: 148 163 184;
+  --brand-3: 100 116 139;
+  --glow-1: 248 113 113;
+  --glow-2: 148 163 184;
+}
+
+[data-app="admin"][data-theme="light"] {
+  --background: 249 250 251;
+  --foreground: 22 27 36;
+  --card: 255 255 255;
+  --card-foreground: 22 27 36;
+  --popover: 255 255 255;
+  --popover-foreground: 22 27 36;
+  --muted: 234 237 242;
+  --muted-foreground: 99 107 126;
+  --border: 206 214 228;
+  --input: 224 230 240;
+  --ring: 239 68 68;
+  --primary: 239 68 68;
+  --primary-foreground: 255 255 255;
+  --secondary: 71 85 105;
+  --secondary-foreground: 255 255 255;
+  --accent: 148 163 184;
+  --accent-foreground: 15 23 42;
+  --destructive: 220 38 38;
+  --destructive-foreground: 255 255 255;
+  --success: 22 163 74;
+  --warning: 217 119 6;
+  --info: 37 99 235;
+  --brand-1: 239 68 68;
+  --brand-2: 148 163 184;
+  --brand-3: 100 116 139;
+  --glow-1: 248 113 113;
+  --glow-2: 148 163 184;
+}

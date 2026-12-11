@@ -1,0 +1,20 @@
+{
+  "name": "Robotz Academy",
+  "short_name": "Robotz",
+  "description": "Futuristic education powered by Solana — Learn. Build. Conquer.",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0B0B14",
+  "background_color": "#0B0B14",
+  "display": "standalone"
+}

@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String?  @unique
+  wallet    String?  @unique
+  name      String?
+  role      Role     @default(STUDENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  enrollments Enrollment[]
+  txs         Tx[]
+  certificates Certificate[]
+}
+
+model Course {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  subtitle  String?
+  cover     String?
+  priceUsdc Int
+  status    CourseStatus @default(DRAFT)
+  createdAt DateTime @default(now())
+  createdBy String?
+
+  sections   Section[]
+  enrollments Enrollment[]
+}
+
+model Section {
+  id       String  @id @default(cuid())
+  course   Course  @relation(fields: [courseId], references: [id])
+  courseId String
+  index    Int
+  title    String
+  lessons  Lesson[]
+}
+
+model Lesson {
+  id       String  @id @default(cuid())
+  section   Section @relation(fields: [sectionId], references: [id])
+  sectionId String
+  index    Int
+  title    String
+  videoUrl String
+  duration Int?
+  notes    String?
+  isFree   Boolean @default(false)
+}
+
+model Enrollment {
+  id       String  @id @default(cuid())
+  user     User    @relation(fields: [userId], references: [id])
+  userId   String
+  course   Course  @relation(fields: [courseId], references: [id])
+  courseId String
+  status   EnrollmentStatus @default(ACTIVE)
+  progress Int @default(0)
+}
+
+model Tx {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  courseId  String
+  amount    Int
+  signature String
+  mint      String
+  status    TxStatus @default(PENDING)
+  rawJson   String?
+  createdAt DateTime @default(now())
+}
+
+model Certificate {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  courseId  String
+  pdfUrl    String?
+  nftMint   String?
+  issuedAt  DateTime @default(now())
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+}
+
+enum CourseStatus {
+  DRAFT
+  REVIEW
+  LIVE
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  REVOKED
+}
+
+enum TxStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+}
